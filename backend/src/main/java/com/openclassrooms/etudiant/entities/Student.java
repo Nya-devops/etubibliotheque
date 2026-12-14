@@ -39,10 +39,10 @@ public class Student {
     private String email;
 
     @CreationTimestamp
-    @Column(name = "createdAt")     // camel case naming convention
-    private LocalDateTime created_at;
+    @Column(name = "created_at")     
+    private LocalDateTime createdAt;    // camel case naming convention
 
     @UpdateTimestamp
-    @Column(name = "updatedAt")     // camel case naming convention
-    private LocalDateTime updated_at;
+    @Column(name = "updated_at")     
+    private LocalDateTime updatedAt;    // camel case naming convention
 }
