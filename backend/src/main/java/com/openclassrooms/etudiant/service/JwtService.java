@@ -1,5 +1,6 @@
 package com.openclassrooms.etudiant.service;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -35,5 +36,16 @@ public class JwtService {
     // Turns the text secret into a real crypto key (internal helper, hence private)
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
+    }
+
+    // Reads a wristband: checks the stamp (signature) and the expiry date, then returns the login inside it.
+    // If the token is fake, changed or expired, jjwt throws an error here.
+    public String extractUsername(String token) {
+        Claims claims = Jwts.parser()
+                .verifyWith(getSigningKey())   // check the stamp with our secret
+                .build()
+                .parseSignedClaims(token)      // also refuses expired tokens
+                .getPayload();
+        return claims.getSubject();            // the login we put in with .subject(...)
     }
 }
