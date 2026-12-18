@@ -1,1 +1,19 @@
-<p>student-details works!</p>
+<h1>Student details</h1>
+
+@if (errorMessage) {
+  <p>{{ errorMessage }}</p>
+}
+
+<!-- Displayed only once the student has been loaded -->
+@if (student) {
+  <p><strong>Id:</strong> {{ student.id }}</p>
+  <p><strong>First name:</strong> {{ student.firstName }}</p>
+  <p><strong>Last name:</strong> {{ student.lastName }}</p>
+  <p><strong>Email:</strong> {{ student.email }}</p>
+  <p><strong>Created:</strong> {{ student.createdAt }}</p>
+  <p><strong>Updated:</strong> {{ student.updatedAt }}</p>
+
+  <a [routerLink]="['/students', student.id, 'edit']">Edit</a>
+}
+
+<a routerLink="/students">Back to list</a>
