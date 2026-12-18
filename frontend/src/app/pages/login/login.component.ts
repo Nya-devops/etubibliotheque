@@ -67,6 +67,7 @@ export class LoginComponent implements OnInit {
         next: (token) => {
           this.loading = false;
           localStorage.setItem('token', token); 
+          this.successMessage = 'Login Succesful :) !';
           this.router.navigate(['/students'])       // auto navigate to students page
         },
         // 3b. Failure: wrong password, server down...
