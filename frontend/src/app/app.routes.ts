@@ -34,12 +34,12 @@ export const routes: Routes = [
     component: StudentFormComponent
   },
 
-  // Best Practice: Specific routes go first, and catch-all patterns go last
   {
     path: 'students/:id/edit',
     component: StudentFormComponent
   },
 
+  // Best Practice: Specific routes go first, and catch-all patterns go last
     {
     path: 'students/:id',
     component: StudentDetailsComponent

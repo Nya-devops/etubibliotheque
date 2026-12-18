@@ -26,6 +26,7 @@
           <!-- On click, call deleteStudent() in the .ts file with this student's id -->
           <button (click)="deleteStudent(student.id)">Delete</button>
           <a [routerLink]="['/students', student.id, 'edit']">Edit</a>
+          <a [routerLink]="['/students', student.id]">View</a>
         </td>
       </tr>
     } @empty {
