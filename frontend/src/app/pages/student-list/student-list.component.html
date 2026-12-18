@@ -4,6 +4,7 @@
 @if (errorMessage) {
   <p>{{ errorMessage }}</p>
 }
+<a routerLink="/students/new">Add student</a>
 
 <table>
   <thead>
@@ -24,6 +25,7 @@
         <td>
           <!-- On click, call deleteStudent() in the .ts file with this student's id -->
           <button (click)="deleteStudent(student.id)">Delete</button>
+          <a [routerLink]="['/students', student.id, 'edit']">Edit</a>
         </td>
       </tr>
     } @empty {

@@ -1,10 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { StudentService } from '../../core/service/student.service';
 import { Student } from '../../core/models/Student';
+import { RouterLink } from '@angular/router';
+
 
 @Component({
   selector: 'app-student-list',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './student-list.component.html',
   styleUrl: './student-list.component.css'
 })
