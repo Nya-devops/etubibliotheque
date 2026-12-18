@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Student } from '../models/Student';
+import { StudentRequest } from '../models/StudentRequest';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -18,4 +19,21 @@ export class StudentService {
   deleteStudent(id: number): Observable<void> {
     return this.httpClient.delete<void>(`/api/students/${id}`);
   }
+
+
+  getStudentById(id: number): Observable<Student> {
+    return this.httpClient.get<Student>(`/api/students/${id}`);
+  }
+
+
+  createStudent(student: StudentRequest): Observable<Student> {
+    return this.httpClient.post<Student>('/api/students', student);
+  }
+
+
+  updateStudent(id: number, student: StudentRequest): Observable<Student> {
+    return this.httpClient.put<Student>(`/api/students/${id}`, student);
+  }
+
+
 }
