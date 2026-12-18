@@ -12,4 +12,10 @@ export class StudentService {
   getAllStudents(): Observable<Student[]> {
     return this.httpClient.get<Student[]>('/api/students');
   }
+
+  // Requests backend to delete one student (DELETE /api/students/{id}).
+  // The backend answers 204 "No Content" (nothing to send back), hence <void>.
+  deleteStudent(id: number): Observable<void> {
+    return this.httpClient.delete<void>(`/api/students/${id}`);
+  }
 }
