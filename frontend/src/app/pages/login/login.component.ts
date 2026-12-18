@@ -5,7 +5,8 @@ import { MaterialModule } from '../../shared/material.module';
 import { UserService } from '../../core/service/user.service';
 import { Login } from '../../core/models/Login';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { iterator } from 'rxjs/internal/symbol/iterator';
+import { Router } from '@angular/router';
+
 
 
 @Component({
@@ -19,6 +20,7 @@ export class LoginComponent implements OnInit {
   private userService = inject(UserService);  // calls the back-end
   private formBuilder = inject(FormBuilder);  // tool to build forms
   private destroyRef = inject(DestroyRef);    // closes call if user leaves the page
+  private router = inject(Router);            // injects router (for login -> student page)
   
   loginForm: FormGroup = new FormGroup({});    // new form
   submitted: boolean = false;                           // has the user clicked "Login" yet?
@@ -66,6 +68,7 @@ export class LoginComponent implements OnInit {
           this.loading = false;
           localStorage.setItem('token', token); 
           this.successMessage = 'Login Succesful :) !';
+          this.router.navigate(['/students'])       // auto navigate to students page
         },
         // 3b. Failure: wrong password, server down...
         error: (err) => {

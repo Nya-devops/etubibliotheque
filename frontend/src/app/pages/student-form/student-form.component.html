@@ -1,0 +1,27 @@
+<!-- Title changes depending on the mode -->
+<h1>{{ studentId ? 'Edit student' : 'Add student' }}</h1>
+
+@if (errorMessage) {
+  <p>{{ errorMessage }}</p>
+}
+
+<!-- formGroup links this form to studentForm in the .ts file -->
+<form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="firstName">First name</label>
+    <input id="firstName" type="text" formControlName="firstName" />
+  </div>
+
+  <div>
+    <label for="lastName">Last name</label>
+    <input id="lastName" type="text" formControlName="lastName" />
+  </div>
+
+  <div>
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" />
+  </div>
+
+  <!-- Disabled until all required fields are filled in -->
+  <button type="submit" [disabled]="studentForm.invalid">Save</button>
+</form>

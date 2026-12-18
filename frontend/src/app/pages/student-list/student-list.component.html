@@ -1,1 +1,39 @@
-<p>student-list works!</p>
+<h1>Students</h1>
+
+<!-- Only shows up if errorMessage is not empty -->
+@if (errorMessage) {
+  <p>{{ errorMessage }}</p>
+}
+<a routerLink="/students/new">Add student</a>
+
+<table>
+  <thead>
+    <tr>
+      <th>First name</th>
+      <th>Last name</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- One table row per student ("track" helps Angular tell rows apart) -->
+    @for (student of students; track student.id) {
+      <tr>
+        <td>{{ student.firstName }}</td>
+        <td>{{ student.lastName }}</td>
+        <td>{{ student.email }}</td>
+        <td>
+          <!-- On click, call deleteStudent() in the .ts file with this student's id -->
+          <button (click)="deleteStudent(student.id)">Delete</button>
+          <a [routerLink]="['/students', student.id, 'edit']">Edit</a>
+          <a [routerLink]="['/students', student.id]">View</a>
+        </td>
+      </tr>
+    } @empty {
+      <!-- Shown when the list is empty -->
+      <tr>
+        <td colspan="4">No students in the database yet.</td>
+      </tr>
+    }
+  </tbody>
+</table>
