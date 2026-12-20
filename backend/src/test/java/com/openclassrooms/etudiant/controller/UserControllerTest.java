@@ -35,7 +35,7 @@ public class UserControllerTest {
 
 
     @Container
-    static MySQLContainer mySQLContainer = new MySQLContainer("mysql:latest");
+    static MySQLContainer mySQLContainer = new MySQLContainer("mysql:8.4");   // kept crashing, this is why devops pin versions.
 
     @Autowired
     private UserService userService;
