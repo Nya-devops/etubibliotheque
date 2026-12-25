@@ -40,3 +40,8 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# E2E coverage (Cypress)
+/.nyc_output
+/coverage-e2e
+
